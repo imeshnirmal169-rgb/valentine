@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #ffe6ec;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+  h1 { color: #ff3366; font-size: 2em; margin-bottom: 10px; }
+  p { font-size: 1.1em; margin: 5px 0; }
+  button {
+    padding: 12px 25px;
+    font-size: 1em;
+    margin: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  #yesBtn { background: #ff3366; color: white; transform: scale(1); }
+  #noBtn { background: #ccc; color: #333; transform: scale(1); position: relative; }
+  #celebrate { display:none; margin-top:20px; }
+  img { max-width: 90%; height: auto; border-radius: 12px; margin: 10px 0; }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: #ff3366;
+    animation: floatUp 3s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity:0; }
+  }
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0.9;
+    pointer-events: none;
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5em; }
+    button { padding: 10px 20px; font-size: 0.9em; }
+  }
+</style>
+</head>
+<body>
+
+<div id="firstSection">
+  <h1>Happy Valentine’s Day! 💖</h1>
+  <p>Just wanted to say you make me smile 😄</p>
+
+  <!-- First GIF -->
+  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGU3ZXNpc3M0OXcxNjU0MHB3cWxoNWx0YWJ6M2F1OWI4YW9iZWsycyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/12PIT4DOj6Tgek/giphy.gif" alt="Top Cute GIF">
+
+  <p>Do you like this surprise?</p>
+
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<div id="celebrate">
+  <h2>Yay! So happy you said Yes! 🎉</h2>
+  <!-- Celebration GIF -->
+  <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWdyMXlwOXVxdjFmZ2h5eDNtaHhqdm9ucXVyODM0bXltcXB0b3RtaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LBMiDWkCw0e53UOcm0/giphy.gif" alt="Celebration GIF">
+  <p>You are amazing and I’m glad you’re here 💕</p>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const celebrate = document.getElementById('celebrate');
+const firstSection = document.getElementById('firstSection');
+
+let noClicks = 0;
+let yesScale = 1;
+let noScale = 1;
+
+// Show celebration with hearts & confetti
+yesBtn.addEventListener('click', () => {
+  firstSection.style.display = 'none';
+  celebrate.style.display = 'block';
+
+  // Floating hearts
+  for(let i=0;i<30;i++){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random()*window.innerWidth + 'px';
+    heart.style.fontSize = (16 + Math.random()*20) + 'px';
+    heart.style.color = `hsl(${Math.random()*360}, 100%, 70%)`;
+    heart.innerText = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(), 3000);
+  }
+
+  // Confetti
+  for(let i=0;i<50;i++){
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = Math.random()*window.innerWidth + 'px';
+    conf.style.top = Math.random()*window.innerHeight + 'px';
+    conf.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(), 3000);
+  }
+});
+
+// No button click
+noBtn.addEventListener('click', () => {
+  noClicks++;
+
+  // Shrink No button
+  noScale -= 0.15; 
+  if(noScale < 0.2) noScale = 0.2;
+  noBtn.style.transform = `scale(${noScale})`;
+
+  // Grow Yes button
+  yesScale += 0.2;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  // Hide No after 3 clicks
+  if(noClicks >= 3){
+    noBtn.style.display = 'none';
+  }
+});
+
+// Playful move on hover (PC)
+noBtn.addEventListener('mouseover', () => {
+  if(noClicks < 3){
+    const shiftX = (Math.random() * 180) - 90; // tricky but clickable
+    const shiftY = (Math.random() * 80) - 40;  
+    noBtn.style.transform = `translate(${shiftX}px, ${shiftY}px) scale(${noScale})`;
+  }
+});
+
+noBtn.addEventListener('mouseout', () => {
+  noBtn.style.transform = `scale(${noScale})`;
+});
+
+// Mobile tap: move No slightly
+noBtn.addEventListener('touchstart', () => {
+  if(noClicks < 3){
+    const shiftX = (Math.random() * 100) - 50; 
+    const shiftY = (Math.random() * 50) - 25;
+    noBtn.style.transform = `translate(${shiftX}px, ${shiftY}px) scale(${noScale})`;
+  }
+});
+</script>
+
+</body>
+</html>
